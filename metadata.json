@@ -1,0 +1,6 @@
+{
+  "name": "CodeMaster Academy",
+  "description": "Professional Kotlin programming learning academy featuring a structured 46-level curriculum, practical code lessons, progress tracking, and offline-first architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
