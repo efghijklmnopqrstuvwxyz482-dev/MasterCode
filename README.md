@@ -1,8 +1,8 @@
-# CodeMaster Academy (Android • Kotlin + Jetpack Compose)
+# CodeMaster Academy (Compose Multiplatform • Android, Desktop & iOS)
 
-**CodeMaster Academy** is an offline-first educational Android application that teaches software engineering systematically from absolute beginner to expert levels.
+**CodeMaster Academy** is an offline-first educational application that teaches software engineering systematically from absolute beginner to expert levels using Compose Multiplatform.
 
-## Current Release Status (Batch 4)
+## Current Release Status (Batch 4 + Compose Multiplatform Architecture)
 
 - **Active Language:** Kotlin (`Complete Kotlin Programming Course`)
 - **Active Full-Content Levels (Levels 1–10):**
@@ -19,19 +19,15 @@
 - **Catalog-Outlined Roadmap Levels (Batch 5+):** Levels 11 through 46 (36 levels, 72 outlined modules marked `CATALOG_OUTLINED`)
 - **Total Course Footprint:** 46 levels • 321 modules (249 active, 72 outlined) • 262 authored lessons • 5,240 lesson sections • 1,168 interactive quiz questions
 
-## Implemented Screens & Features
+## Module Structure (`composeApp`)
 
-1. **Splash Screen & Adaptive Shell** (`SplashScreen`, `CodeMasterAcademyApp`) with Material 3 dark/light/system themes and `NavigationBar` / `NavigationRail`.
-2. **Home Dashboard** (`HomeDashboardScreen`): Course enrollment, Continue/Resume last opened lesson, authored lesson progress tracker, recently opened lesson history cards, and Saved Bookmarks shortcut.
-3. **Programming Languages & Course Overview** (`ProgrammingLanguagesScreen`, `CourseDetailsScreen`): Active Kotlin course card, enrollment, bookmarking, and curriculum preview.
-4. **Course Syllabus** (`CourseContentsScreen`): 46-level expandable list, difficulty tier filter chips, per-level & per-module progress indicators, and click-through to `ModuleDetails`.
-5. **Module Details** (`ModuleDetailsScreen`): Module completion bar (`Not Started` / `In Progress` / `Completed`), estimated duration, bookmark toggle, ordered lesson list with difficulty/quiz badges, and honest outlined-module notice for Levels 11–46.
-6. **20-Section Lesson Reader** (`LessonDetailsScreen`): Book-style reader honoring user font size & code settings, custom Kotlin syntax highlighting (`KotlinCodeViewer`) with copy & optional line numbers, all 20 structured sections (gracefully marking inapplicable ones `N/A`), manual completion toggle (no auto-complete on open), quiz CTA, and Previous/Next lesson navigation.
-7. **Interactive Quiz Engine** (`QuizScreen` & `QuizEvaluator`): Supports Single Choice, Multiple Choice, True/False, Output Prediction, Find the Error, and Code Understanding; optional instant explanation check; score calculation; Pass/Needs Review result screen; retry flow; and saved attempt history.
-8. **Offline Persistence**: Room Database (`AcademyDatabase`, `LearningDao`, 6 entities) for enrollments, completions, bookmarks, quiz attempts, last-opened lesson, and reading history; DataStore Preferences (`SettingsDataStore`) for theme, reading font scale, code line numbers, auto-expand code sections, and instant quiz feedback.
+- `commonMain`: Shared UI, navigation, theme, models, repository abstractions, and authored Kotlin curriculum content.
+- `androidMain`: Android application entry point (`MainActivity.kt`), manifest, and resources.
+- `desktopMain`: Desktop window entry point (`Main.kt`).
+- `iosMain`: iOS view controller integration (`MainViewController.kt`).
+- `commonTest`: Shared unit tests (`AcademyCurriculumTest.kt`, `SettingsAndRepositoryFlowTest.kt`, `ExampleUnitTest.kt`).
 
-## Project Setup & Build
+## Build & Test Commands
 
-- **Module:** `:app` (`namespace = "com.example"`, `applicationId = "com.example"`, `minSdk = 24`, `targetSdk = 36`, `compileSdk = 36`)
-- **Build APK:** `gradle :app:assembleDebug`
-- **JVM Unit & Persistence Tests:** `gradle :app:testDebugUnitTest --tests "com.example.AcademyCurriculumTest" --tests "com.example.SettingsAndRepositoryFlowTest" --tests "com.example.ExampleUnitTest"`
+- **Build Android App:** `./gradlew :composeApp:assembleDebug`
+- **Run Unit Tests:** `./gradlew :composeApp:testDebugUnitTest --tests "com.example.AcademyCurriculumTest" --tests "com.example.SettingsAndRepositoryFlowTest" --tests "com.example.ExampleUnitTest"`

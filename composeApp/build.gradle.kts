@@ -68,6 +68,20 @@ android {
     includeInApk = false
     includeInBundle = true
   }
+  sourceSets {
+    getByName("main") {
+      manifest.srcFile("src/androidMain/AndroidManifest.xml")
+      res.srcDir("src/androidMain/res")
+      java.srcDir("src/commonMain/kotlin")
+      java.srcDir("src/androidMain/kotlin")
+      kotlin.srcDir("src/commonMain/kotlin")
+      kotlin.srcDir("src/androidMain/kotlin")
+    }
+    getByName("test") {
+      java.srcDir("src/commonTest/kotlin")
+      kotlin.srcDir("src/commonTest/kotlin")
+    }
+  }
 }
 
 // Configure the Secrets Gradle Plugin to use .env and .env.example files

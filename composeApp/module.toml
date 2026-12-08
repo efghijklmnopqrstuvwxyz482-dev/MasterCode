@@ -1,0 +1,3 @@
+[module]
+name = "composeApp"
+type = "compose_multiplatform"

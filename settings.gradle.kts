@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "CodeMaster Academy"
 
-include(":app")
+include(":composeApp")
