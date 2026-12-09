@@ -90,7 +90,7 @@ fun CodeMasterAcademyApp(
 
         val topBarSubtitle = when {
             currentRoute == AppRoutes.HOME -> "Kotlin Engineering Track"
-            currentRoute?.startsWith("course_contents") == true -> "46-Level Roadmap • L1–10 Active"
+            currentRoute?.startsWith("course_contents") == true -> "46-Level Roadmap • L1–14 Active"
             currentRoute?.startsWith("lesson_details") == true -> "20-Section Kotlin Guide"
             else -> null
         }

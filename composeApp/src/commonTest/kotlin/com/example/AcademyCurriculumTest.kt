@@ -55,14 +55,13 @@ class AcademyCurriculumTest {
     }
 
     @Test
-    fun `kotlin catalog contains all 46 levels with levels 1 through 10 active and 11 through 46 outlined`() {
+    fun `kotlin catalog contains all 46 levels with levels 1 through 14 active and 15 through 46 outlined`() {
         val course = KotlinCurriculumCatalog.completeKotlinCourse
         val levels = course.levels
 
         assertEquals(46, levels.size)
         assertEquals(46, course.totalLevels)
-        assertEquals(321, course.totalModules) // 249 active in L1..10 + 72 outlined in L11..46
-        assertEquals(262, course.totalLessons) // 20+23+15+15+25+32+26+30+46+30
+        assertEquals(365, course.totalLessons) // 262 + 103 new in L11..14
 
         val uniqueLevelIds = levels.map { it.id }.toSet()
         assertEquals(46, uniqueLevelIds.size)
@@ -70,7 +69,7 @@ class AcademyCurriculumTest {
         levels.forEachIndexed { index, level ->
             val num = index + 1
             assertEquals(num, level.levelNumber)
-            if (num in 1..10) {
+            if (num in 1..14) {
                 assertEquals(ContentAvailabilityStatus.ACTIVE, level.status)
                 assertTrue(level.hasPublishedLessonContent)
                 assertTrue(level.authoredLessons.isNotEmpty())
@@ -95,6 +94,15 @@ class AcademyCurriculumTest {
         val level8 = course.levels[7]
         val level9 = course.levels[8]
         val level10 = course.levels[9]
+
+        val level11 = course.levels[10]
+        val level12 = course.levels[11]
+        val level13 = course.levels[12]
+        val level14 = course.levels[13]
+        val level15 = course.levels[14]
+        val level16 = course.levels[15]
+        val level17 = course.levels[16]
+        val level18 = course.levels[17]
 
         assertEquals(10, level1.modules.size)
         assertEquals(20, level1.authoredLessons.size)
@@ -126,11 +134,123 @@ class AcademyCurriculumTest {
         assertEquals(30, level10.modules.size)
         assertEquals(30, level10.authoredLessons.size)
 
-        // Ensure unique lesson IDs, complete 20-section structure, and quizzes across all 262 lessons
+        assertEquals(5, level11.modules.size)
+        assertEquals(25, level11.authoredLessons.size)
+
+        assertEquals(5, level12.modules.size)
+        assertEquals(28, level12.authoredLessons.size)
+
+        assertEquals(5, level13.modules.size)
+        assertEquals(25, level13.authoredLessons.size)
+
+        assertEquals(5, level14.modules.size)
+        assertEquals(25, level14.authoredLessons.size)
+
+        assertEquals(5, level15.modules.size)
+        assertEquals(25, level15.authoredLessons.size)
+
+        assertEquals(5, level16.modules.size)
+        assertEquals(25, level16.authoredLessons.size)
+
+        assertEquals(5, level17.modules.size)
+        assertEquals(30, level17.authoredLessons.size)
+
+        assertEquals(5, level18.modules.size)
+        assertEquals(25, level18.authoredLessons.size)
+
+        val level19 = course.levels[18]
+        val level20 = course.levels[19]
+        val level21 = course.levels[20]
+        val level22 = course.levels[21]
+
+        assertEquals(10, level1.modules.size)
+        assertEquals(20, level1.authoredLessons.size)
+
+        assertEquals(20, level2.modules.size)
+        assertEquals(23, level2.authoredLessons.size)
+
+        assertEquals(15, level3.modules.size)
+        assertEquals(15, level3.authoredLessons.size)
+
+        assertEquals(15, level4.modules.size)
+        assertEquals(15, level4.authoredLessons.size)
+
+        assertEquals(25, level5.modules.size)
+        assertEquals(25, level5.authoredLessons.size)
+
+        assertEquals(32, level6.modules.size)
+        assertEquals(32, level6.authoredLessons.size)
+
+        assertEquals(26, level7.modules.size)
+        assertEquals(26, level7.authoredLessons.size)
+
+        assertEquals(30, level8.modules.size)
+        assertEquals(30, level8.authoredLessons.size)
+
+        assertEquals(46, level9.modules.size)
+        assertEquals(46, level9.authoredLessons.size)
+
+        assertEquals(30, level10.modules.size)
+        assertEquals(30, level10.authoredLessons.size)
+
+        assertEquals(5, level11.modules.size)
+        assertEquals(25, level11.authoredLessons.size)
+
+        assertEquals(5, level12.modules.size)
+        assertEquals(28, level12.authoredLessons.size)
+
+        assertEquals(5, level13.modules.size)
+        assertEquals(25, level13.authoredLessons.size)
+
+        assertEquals(5, level14.modules.size)
+        assertEquals(25, level14.authoredLessons.size)
+
+        assertEquals(5, level15.modules.size)
+        assertEquals(25, level15.authoredLessons.size)
+
+        assertEquals(5, level16.modules.size)
+        assertEquals(25, level16.authoredLessons.size)
+
+        assertEquals(5, level17.modules.size)
+        assertEquals(30, level17.authoredLessons.size)
+
+        assertEquals(5, level18.modules.size)
+        assertEquals(25, level18.authoredLessons.size)
+
+        assertEquals(5, level19.modules.size)
+        assertEquals(25, level19.authoredLessons.size)
+
+        assertEquals(5, level20.modules.size)
+        assertEquals(25, level20.authoredLessons.size)
+
+        assertEquals(5, level21.modules.size)
+        assertEquals(25, level21.authoredLessons.size)
+
+        assertEquals(5, level22.modules.size)
+        assertEquals(25, level22.authoredLessons.size)
+
+        val level23 = course.levels[22]
+        val level24 = course.levels[23]
+        val level25 = course.levels[24]
+        val level26 = course.levels[25]
+
+        assertEquals(5, level23.modules.size)
+        assertEquals(25, level23.authoredLessons.size)
+
+        assertEquals(5, level24.modules.size)
+        assertEquals(25, level24.authoredLessons.size)
+
+        assertEquals(5, level25.modules.size)
+        assertEquals(30, level25.authoredLessons.size)
+
+        assertEquals(5, level26.modules.size)
+        assertEquals(25, level26.authoredLessons.size)
+
+        // Ensure unique lesson IDs, complete 20-section structure, and quizzes across all 675 lessons
         val allAuthored = course.authoredLessons
-        assertEquals(262, allAuthored.map { it.id }.toSet().size)
-        assertEquals(5240, allAuthored.sumOf { it.sections.size })
-        assertEquals(1168, allAuthored.sumOf { it.quizQuestions.size })
+        assertEquals(675, allAuthored.map { it.id }.toSet().size)
+        assertEquals(13500, allAuthored.sumOf { it.sections.size })
+        assertEquals(3375, allAuthored.sumOf { it.quizQuestions.size })
 
         val expectedSectionTypes = LessonSectionType.entries
         allAuthored.forEach { lesson ->
@@ -141,8 +261,8 @@ class AcademyCurriculumTest {
             assertTrue("Empty code examples in ${lesson.id}", lesson.codeExamples.isNotEmpty())
         }
 
-        // Batch 3 and Batch 4 levels (Levels 3-10) must each have >= 5 quiz questions per lesson
-        course.levels.subList(2, 10)
+        // All authored levels (Levels 3-26) must each have >= 5 quiz questions per lesson
+        course.levels.subList(2, 26)
             .flatMap { it.authoredLessons }
             .forEach { lesson ->
                 assertTrue(
@@ -307,6 +427,18 @@ class AcademyCurriculumTest {
             if (i > 0) assertEquals(batch4Lessons[i - 1].id, batch4Lessons[i].previousLessonId)
             if (i < batch4Lessons.lastIndex) assertEquals(batch4Lessons[i + 1].id, batch4Lessons[i].nextLessonId)
         }
+
+        // Levels 11-14 form one continuous bidirectional chain (kt-lesson-263..kt-lesson-365)
+        val batch5Lessons = course.levels.drop(10).take(4).flatMap { it.authoredLessons }
+        assertEquals(103, batch5Lessons.size)
+        assertEquals("kt-lesson-263", batch5Lessons.first().id)
+        assertEquals("kt-lesson-365", batch5Lessons.last().id)
+        assertNull(batch5Lessons.first().previousLessonId)
+        assertNull(batch5Lessons.last().nextLessonId)
+        for (i in batch5Lessons.indices) {
+            if (i > 0) assertEquals(batch5Lessons[i - 1].id, batch5Lessons[i].previousLessonId)
+            if (i < batch5Lessons.lastIndex) assertEquals(batch5Lessons[i + 1].id, batch5Lessons[i].nextLessonId)
+        }
     }
 
     @Test
@@ -464,7 +596,7 @@ class AcademyCurriculumTest {
 
         val state = viewModel.uiState.first { it is CurriculumUiState.Success } as CurriculumUiState.Success
         assertNotNull(state.data.kotlinCourse)
-        assertEquals(262, state.data.kotlinProgress?.totalLessons)
+        assertEquals(365, state.data.kotlinProgress?.totalLessons)
 
         viewModel.setThemePreference(ThemePreference.LIGHT)
         viewModel.setReadingFontSize(ReadingFontSize.LARGE)

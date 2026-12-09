@@ -211,6 +211,166 @@ object KotlinCurriculumCatalog {
                     Level10ContentPart3.buildModules17To23() +
                     Level10ContentPart4.buildModules24To30(),
             )
+            11 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level11Content.buildModules(),
+            )
+            12 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level12Content.buildModules(),
+            )
+            13 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level13Content.buildModules(),
+            )
+            14 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level14Content.buildModules(),
+            )
+            15 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level15Content.buildModules(),
+            )
+            16 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level16Content.buildModules(),
+            )
+            17 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level17Content.buildModules(),
+            )
+            18 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level18Content.buildModules(),
+            )
+            19 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level19Content.buildModules(),
+            )
+            20 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level20Content.buildModules(),
+            )
+            21 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level21Content.buildModules(),
+            )
+            22 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level22Content.buildModules(),
+            )
+            23 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level23Content.buildModules(),
+            )
+            24 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level24Content.buildModules(),
+            )
+            25 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level25Content.buildModules(),
+            )
+            26 -> CourseLevel(
+                id = levelId,
+                courseId = KOTLIN_COURSE_ID,
+                levelNumber = seed.number,
+                title = seed.title,
+                summary = seed.summary,
+                tier = seed.tier,
+                status = ContentAvailabilityStatus.ACTIVE,
+                modules = Level26Content.buildModules(),
+            )
             else -> {
                 val modules = seed.moduleTitles.mapIndexed { index, moduleTitle ->
                     val moduleNumber = index + 1
@@ -243,10 +403,10 @@ object KotlinCurriculumCatalog {
         languageId = KOTLIN_LANGUAGE_ID,
         title = "Complete Kotlin Programming Course",
         subtitle = "Zero to Expert Kotlin, Android, Jetpack Compose & Multiplatform Engineering",
-        description = "A structured 46-level engineering curriculum designed to take learners from foundational syntax and control flow through OOP, collections, data structures, null safety, and on to coroutines, Clean Architecture, production Android systems, and Kotlin Multiplatform mastery. Levels 1 through 10 include complete 20-section lessons, syntax-highlighted code, practical projects, and interactive quizzes; Levels 11–46 remain outlined for upcoming batches.",
+        description = "A structured 46-level engineering curriculum designed to take learners from foundational syntax and control flow through OOP, collections, data structures, null safety, advanced language features, generics, extensions, delegation, reflection, and on to coroutines, Clean Architecture, production Android systems, and Kotlin Multiplatform mastery. Levels 1 through 14 include complete 20-section lessons, syntax-highlighted code, practical projects, and interactive quizzes; Levels 15–46 remain outlined for upcoming batches.",
         targetAudience = "Absolute beginners, computer science students, Java/Android developers transitioning to modern Kotlin, and engineers aiming for production KMP mastery.",
         prerequisites = listOf(
-            "No prior coding experience required for Levels 1–10",
+            "No prior coding experience required for Levels 1–14",
             "Curiosity and willingness to practice code step-by-step",
         ),
         outcomes = listOf(

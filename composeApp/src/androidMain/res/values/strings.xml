@@ -38,6 +38,6 @@
     <string name="status_active">Active</string>
     <string name="status_coming_soon">Planned</string>
     <string name="status_catalog_outlined">Catalog Ready</string>
-    <string name="status_batch1_preview">Batch 4 Ready</string>
-    <string name="batch_deferred_notice">Levels 1–10 include full 20-section lessons, syntax-highlighted code, practical programs and projects, and quizzes. Levels 11–46 remain outlined for upcoming batches.</string>
+    <string name="status_batch1_preview">Batch 5 Ready</string>
+    <string name="batch_deferred_notice">Levels 1–14 include full 20-section lessons, syntax-highlighted code, practical programs and projects, and quizzes. Levels 15–46 remain outlined for upcoming batches.</string>
 </resources>
